@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refleks Simülasyonu - Fen Bilgisi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Arka plan efektleri -->
+        <div class="bg-effects">
+            <div class="bg-circle bg-circle-1"></div>
+            <div class="bg-circle bg-circle-2"></div>
+            <div class="bg-circle bg-circle-3"></div>
+        </div>
+
+        <!-- Ana Container -->
+        <div class="game-container">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">
+                    <span class="logo-icon">🧬</span>
+                    <div class="logo-text">
+                        <h1>Refleks Simülasyonu</h1>
+                        <p>Sinir Sistemi ve Refleksler</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>İlerleme</span>
+                    <span id="progress-text">1 / 10</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Skor Kartları -->
+            <div class="score-cards">
+                <div class="score-card score-correct">
+                    <div class="score-icon">✓</div>
+                    <div class="score-info">
+                        <span class="score-label">Doğru</span>
+                        <span id="correct-count" class="score-number">0</span>
+                    </div>
+                </div>
+                <div class="score-card score-wrong">
+                    <div class="score-icon">✗</div>
+                    <div class="score-info">
+                        <span class="score-label">Yanlış</span>
+                        <span id="wrong-count" class="score-number">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oyun Alanı -->
+            <div class="game-area">
+                <!-- Sol Panel - Obje -->
+                <div class="panel object-panel">
+                    <div class="panel-header">
+                        <span class="panel-badge" id="danger-badge">⚠️ Tehlikeli</span>
+                    </div>
+                    <div class="object-display">
+                        <div id="object" class="object">🔥</div>
+                    </div>
+                    <h3 id="object-name" class="object-title">Sıcak Soba</h3>
+                    <p id="object-desc" class="object-desc">Yüksek sıcaklıkta yanık oluşturabilir</p>
+                </div>
+
+                <!-- Orta - Animasyon -->
+                <div class="center-area">
+                    <div class="connection-line">
+                        <div class="pulse-dot"></div>
+                        <div class="line"></div>
+                        <div class="arrow-icon">➜</div>
+                    </div>
+                    <p id="status-text" class="status-text">Obje ele dokunuyor...</p>
+                </div>
+
+                <!-- Sağ Panel - El -->
+                <div class="panel hand-panel">
+                    <div class="panel-header">
+                        <span class="panel-badge hand-badge">🖐️ İnsan Eli</span>
+                    </div>
+                    <div class="hand-display">
+                        <div id="hand" class="hand">🤚</div>
+                    </div>
+                    <h3 class="hand-title">Refleks Tepkisi</h3>
+                    <p id="reflex-status" class="hand-desc">Bekleniyor...</p>
+                </div>
+            </div>
+
+            <!-- Soru Alanı -->
+            <div class="question-section">
+                <div class="question-box">
+                    <div class="question-icon">❓</div>
+                    <h2 class="question-text">Bu objeye dokunduğunda elini çekmeli mi?</h2>
+                </div>
+
+                <div class="answer-buttons">
+                    <button id="btn-pull" class="answer-btn btn-danger" onclick="answer(true)">
+                        <span class="btn-emoji">⚡</span>
+                        <div class="btn-content">
+                            <span class="btn-title">EVET, ÇEKMELİ</span>
+                            <span class="btn-subtitle">Tehlikeli - Refleks gerekli</span>
+                        </div>
+                    </button>
+                    <button id="btn-no-pull" class="answer-btn btn-safe" onclick="answer(false)">
+                        <span class="btn-emoji">😊</span>
+                        <div class="btn-content">
+                            <span class="btn-title">HAYIR, ÇEKMEMELİ</span>
+                            <span class="btn-subtitle">Güvenli - Refleks gereksiz</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sonuç Paneli -->
+            <div id="result-panel" class="result-panel hidden">
+                <div class="result-content">
+                    <div id="result-icon" class="result-icon">✅</div>
+                    <h2 id="result-title" class="result-title">Doğru Cevap!</h2>
+                    <div class="result-explanation">
+                        <div class="explanation-header">
+                            <span class="explanation-icon">💡</span>
+                            <span>Açıklama</span>
+                        </div>
+                        <p id="result-explanation-text">Sıcak soba yakar, elini çekmeli!</p>
+                    </div>
+                    <div class="result-info">
+                        <div class="info-item">
+                            <span class="info-label">Obje Türü</span>
+                            <span id="info-type" class="info-value danger">Tehlikeli</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Doğru Cevap</span>
+                            <span id="info-answer" class="info-value">Çekmeli</span>
+                        </div>
+                    </div>
+                    <button id="btn-next" class="btn-next" onclick="nextQuestion()">
+                        <span>Sonraki Soru</span>
+                        <span class="next-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Final Ekranı -->
+            <div id="final-screen" class="final-screen hidden">
+                <div class="final-content">
+                    <div class="trophy-icon" id="trophy-icon">🏆</div>
+                    <h1 id="final-title">Tebrikler!</h1>
+                    <div class="final-score-display">
+                        <div class="score-circle">
+                            <span id="final-percentage" class="percentage">80</span>
+                            <span class="percentage-sign">%</span>
+                        </div>
+                    </div>
+                    <p class="final-stats">
+                        <span id="final-correct">8</span> doğru / 
+                        <span id="final-total">10</span> soru
+                    </p>
+                    <p id="final-message" class="final-message">Harika bir performans!</p>
+                    <button class="btn-restart" onclick="restartGame()">
+                        <span>🔄</span>
+                        <span>Tekrar Oyna</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Fen Bilgisi Dersi - Refleksler Konusu</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
