@@ -30,10 +30,10 @@ const objects = [
     },
     { 
         name: "Pamuklu Top", 
-        emoji: "🧸", 
+        emoji: "⚪", 
         shouldPull: false,
-        description: "Yumuşak ve zararsız oyuncak",
-        explanation: "Pamuklu oyuncak tamamen güvenlidir. Herhangi bir tehlike oluşturmadığı için refleks tepkisi gerekmez." 
+        description: "Yumuşak ve zararsız pamuk topu",
+        explanation: "Pamuk topu tamamen güvenlidir. Herhangi bir tehlike oluşturmadığı için refleks tepkisi gerekmez." 
     },
     { 
         name: "Arı", 
